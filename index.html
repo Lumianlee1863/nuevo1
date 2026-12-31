@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090f20">
+<title>Un nuevo capítulo | Feliz Año Nuevo</title>
+
+<style>
+:root{
+ --bg:#090f20;
+ --panel:#111b31;
+ --gold:#e8c477;
+ --gold2:#b98d45;
+ --ink:#f5f0e6;
+ --muted:#aab5c9;
+ --line:rgba(232,196,119,.22)
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% 0%,#1a2946 0%,#0b1326 42%,#070c18 100%);
+ color:var(--ink);
+ font-family:Georgia,"Times New Roman",serif;
+ min-height:100vh;
+ overflow-x:hidden
+}
+
+button,input{font:inherit}
+
+#sky{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0
+}
+
+main{position:relative;z-index:1}
+
+/* CAMBIO DE PANTALLAS */
+section{
+ min-height:100vh;
+ padding:90px 22px;
+ display:none;
+ align-items:center;
+ justify-content:center
+}
+
+section.active{display:flex}
+
+.wrap{
+ width:min(850px,100%);
+ text-align:center
+}
+
+.eyebrow{
+ font:600 .72rem/1.4 system-ui,sans-serif;
+ letter-spacing:.28em;
+ text-transform:uppercase;
+ color:var(--gold);
+ margin-bottom:20px
+}
+
+h1,h2{
+ font-weight:400;
+ line-height:1.08;
+ margin:0 0 22px
+}
+
+h1{
+ font-size:clamp(3.2rem,9vw,6.8rem);
+ letter-spacing:-.045em
+}
+
+h2{font-size:clamp(2.3rem,6vw,4.3rem)}
+
+p{
+ color:var(--muted);
+ font:1.05rem/1.85 system-ui,sans-serif
+}
+
+.gold{color:var(--gold)}
+
+.lead{
+ max-width:650px;
+ margin:0 auto 32px
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ border:1px solid var(--gold2);
+ border-radius:999px;
+ padding:14px 25px;
+ background:linear-gradient(135deg,#e8c477,#b98d45);
+ color:#151321;
+ font:700 .85rem system-ui,sans-serif;
+ letter-spacing:.04em;
+ cursor:pointer;
+ transition:.25s;
+ box-shadow:0 8px 30px #0004
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 35px #d6ad5a33
+}
+
+.btn.ghost{
+ background:transparent;
+ color:var(--gold);
+ box-shadow:none
+}
+
+.btn:focus-visible,input:focus-visible{
+ outline:2px solid white;
+ outline-offset:4px
+}
+
+/* CUENTA REGRESIVA */
+
+.clock{
+ display:flex;
+ justify-content:center;
+ gap:clamp(9px,3vw,25px);
+ margin:35px 0
+}
+
+.timebox{
+ min-width:68px;
+ padding:15px 12px;
+ border:1px solid var(--line);
+ border-radius:15px;
+ background:#101a2dbb;
+ backdrop-filter:blur(8px)
+}
+
+.timebox strong{
+ display:block;
+ font-size:clamp(1.7rem,5vw,2.5rem);
+ font-weight:400;
+ color:var(--gold);
+ font-variant-numeric:tabular-nums
+}
+
+.timebox span{
+ font:.65rem system-ui,sans-serif;
+ letter-spacing:.14em;
+ color:var(--muted);
+ text-transform:uppercase
+}
+
+.rule{
+ height:1px;
+ width:90px;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:28px auto
+}
+
+/* RELOJES DEL MUNDO */
+
+.world-times{
+ max-width:680px;
+ margin:0 auto 28px
+}
+
+.world-heading{
+ font:.7rem system-ui,sans-serif;
+ letter-spacing:.13em;
+ text-transform:uppercase;
+ color:var(--gold);
+ margin-bottom:13px
+}
+
+.world-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
+ align-items:stretch
+}
+
+/* La cuarta tarjeta queda centrada debajo de las tres primeras. */
+.world-city:last-child{
+ grid-column:2
+}
+
+.world-city{
+ padding:12px 9px;
+ border:1px solid var(--line);
+ border-radius:13px;
+ background:#101a2dbb
+}
+
+.world-city strong{
+ display:block;
+ font:.78rem system-ui,sans-serif;
+ color:#e9dfca;
+ margin-bottom:5px
+}
+
+.world-city time{
+ display:block;
+ font:clamp(1rem,2.8vw,1.25rem) Georgia,serif;
+ color:var(--gold);
+ font-variant-numeric:tabular-nums
+}
+
+.world-city small{
+ display:block;
+ margin-top:3px;
+ color:#8492aa;
+ font:.65rem system-ui,sans-serif
+}
+
+/* ANIMACIÓN DEL DESEO */
+
+.wish-flight{
+ position:fixed;
+ z-index:10;
+ left:50%;
+ top:55%;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+ text-align:center;
+ max-width:min(85vw,420px);
+ animation:wishRise 2.8s ease-out forwards
+}
+
+.wish-flight .wish-orb{
+ font-size:2.8rem;
+ color:#ffe5a2;
+ text-shadow:0 0 12px #e8c477,0 0 35px #e8c477;
+ animation:orbPulse .8s ease-in-out infinite alternate
+}
+
+.wish-flight .wish-text{
+ margin-top:8px;
+ padding:9px 15px;
+ border:1px solid #e8c47788;
+ border-radius:20px;
+ background:#101a2ddd;
+ color:#f8e8bd;
+ font:.85rem/1.4 system-ui,sans-serif;
+ box-shadow:0 0 25px #e8c47733
+}
+
+@keyframes wishRise{
+ 0%{
+  opacity:0;
+  transform:translate(-50%,10px) scale(.7)
+ }
+ 15%{opacity:1}
+ 70%{
+  opacity:1;
+  transform:translate(-50%,-100px) scale(1)
+ }
+ 100%{
+  opacity:0;
+  transform:translate(-50%,-180px) scale(.4)
+ }
+}
+
+@keyframes orbPulse{
+ from{transform:scale(.9)}
+ to{transform:scale(1.15)}
+}
+
+/* CARTA */
+
+.card{
+ background:linear-gradient(145deg,#17233bd9,#0d172bd9);
+ border:1px solid var(--line);
+ border-radius:24px;
+ padding:clamp(25px,5vw,48px);
+ box-shadow:0 25px 80px #0005;
+ backdrop-filter:blur(12px)
+}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin-top:35px;
+ text-align:left
+}
+
+.step{
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:22px;
+ background:#111c30aa
+}
+
+.step .num{
+ color:var(--gold);
+ font-size:1.5rem
+}
+
+.step h3{
+ font-weight:400;
+ font-size:1.25rem;
+ margin:12px 0 7px
+}
+
+.step p{
+ font-size:.88rem;
+ line-height:1.65;
+ margin:0
+}
+
+.letter{
+ max-width:680px;
+ margin:auto;
+ text-align:left
+}
+
+.letter p{
+ font-family:Georgia,serif;
+ font-size:1.17rem;
+ line-height:1.95;
+ color:#e1e3e9
+}
+
+.signature{
+ text-align:right;
+ color:var(--gold);
+ font-style:italic;
+ margin-top:28px
+}
+
+/* DESEOS */
+
+.wishbox{
+ display:flex;
+ gap:10px;
+ max-width:570px;
+ margin:28px auto 0
+}
+
+.wishbox input{
+ flex:1;
+ min-width:0;
+ padding:15px 18px;
+ border-radius:999px;
+ border:1px solid var(--line);
+ background:#0a1325;
+ color:var(--ink);
+ font:.95rem system-ui,sans-serif
+}
+
+.wishbox input::placeholder{color:#8290a8}
+
+#stars-list{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ margin:28px auto 0;
+ max-width:650px
+}
+
+.wish-star{
+ border:1px solid var(--line);
+ background:#17233b;
+ border-radius:999px;
+ padding:9px 14px;
+ color:#f1d99f;
+ font:.82rem system-ui,sans-serif;
+ animation:appear .5s ease both
+}
+
+@keyframes appear{
+ from{
+  opacity:0;
+  transform:translateY(10px) scale(.9)
+ }
+ to{
+  opacity:1;
+  transform:none
+ }
+}
+
+/* FINAL */
+
+.final-title{
+ font-size:clamp(3.5rem,11vw,7.8rem);
+ text-shadow:0 0 35px #e8c47744
+}
+
+footer{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ padding:22px;
+ color:#75839b;
+ font:.72rem system-ui,sans-serif
+}
+
+@media(max-width:650px){
+ section{padding:75px 18px}
+ .steps{grid-template-columns:1fr}
+ .wishbox{flex-direction:column}
+ .wishbox .btn{width:100%}
+ .clock{gap:7px}
+ .timebox{
+  min-width:0;
+  flex:1;
+  padding:12px 5px
+ }
+ .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .world-city:last-child{grid-column:1 / -1;width:calc(50% - 5px);justify-self:center}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+
+<!-- PANTALLA 1: BIENVENIDA -->
+
+<section id="inicio" class="active">
+ <div class="wrap">
+
+  <div class="eyebrow">
+   Una pequeña pausa antes de comenzar
+  </div>
+
+  <h1>
+   Un nuevo<br>
+   <span class="gold">capítulo.</span>
+  </h1>
+
+  <p class="lead">
+   El tiempo sigue avanzando, pero hay momentos
+   y personas que vale la pena llevar con nosotros.
+   Antes de abrir la siguiente página,
+   quiero compartirte algo.
+  </p>
+
+  <div class="clock">
+   <div class="timebox">
+    <strong id="days">00</strong>
+    <span>Días</span>
+   </div>
+
+   <div class="timebox">
+    <strong id="hours">00</strong>
+    <span>Horas</span>
+   </div>
+
+   <div class="timebox">
+    <strong id="minutes">00</strong>
+    <span>Minutos</span>
+   </div>
+
+   <div class="timebox">
+    <strong id="seconds">00</strong>
+    <span>Segundos</span>
+   </div>
+  </div>
+
+  <div class="world-times">
+   <div class="world-heading">
+    ✧ El mundo espera un nuevo comienzo ✧
+   </div>
+
+   <div class="world-grid" id="world-clocks"></div>
+  </div>
+
+  <button class="btn" onclick="go('recorrido')">
+   Comenzar el viaje ✦
+  </button>
+
+  <div class="rule"></div>
+
+  <p style="font-size:.8rem">
+   31 de diciembre · 2026
+  </p>
+
+ </div>
+</section>
+
+
+<!-- PANTALLA 2: REFLEXIÓN -->
+
+<section id="recorrido">
+ <div class="wrap">
+
+  <div class="eyebrow">
+   Antes de pasar al siguiente capitulo
+  </div>
+
+  <h2>
+   Todo año<br>
+   <span class="gold">Nos cambia un poco.</span>
+  </h2>
+
+  <p class="lead">
+   No todo salió como esperábamos.
+   Aun así, cada etapa tuvo algo que enseñarnos
+   y cada pequeño instante encontró su lugar
+   en nuestra historia.
+  </p>
+
+  <div class="steps">
+
+   <article class="step">
+    <div class="num">Ⅰ</div>
+    <h3>Lo que dejamos atrás</h3>
+    <p>
+     Los tropiezos, las dudas y aquello que
+     ya cumplió su propósito.
+     No tenemos que cargar con todo
+     para seguir adelante.
+    </p>
+   </article>
+
+   <article class="step">
+    <div class="num">Ⅱ</div>
+    <h3>Lo que conservamos</h3>
+    <p>
+     Las risas, las conversaciones,
+     los aprendizajes y las personas
+     que nos acompañaron y gracias por ser una de ellas.
+    </p>
+   </article>
+
+   <article class="step">
+    <div class="num">Ⅲ</div>
+    <h3>Lo que nos espera</h3>
+    <p>
+     Nuevas oportunidades, caminos inesperados
+     y páginas que todavía están en blanco.
+    </p>
+   </article>
+
+  </div>
+
+  <div style="margin-top:35px">
+   <button class="btn" onclick="go('carta')">
+    Hay algo que quiero decirte
+   </button>
+  </div>
+
+ </div>
+</section>
+<!-- PANTALLA 3: CARTA -->
+
+<section id="carta">
+ <div class="wrap">
+
+  <div class="eyebrow">
+   Unas palabras para ti
+  </div>
+
+  <div class="card letter">
+
+   <h2 style="font-size:2.6rem">
+    Querido <span class="gold">viajero,</span>
+   </h2>
+
+   <p>
+    Quizás este año no haya sido perfecto.
+    Tal vez hubo días complicados,
+    decisiones difíciles y momentos
+    que preferiríamos dejar atrás.
+   </p>
+
+   <p>
+    Pero también hubo pequeñas alegrías,
+    conversaciones inesperadas y personas
+    que hicieron que algunos días fueran mejores.
+   </p>
+
+   <p>
+    Si estás leyendo esto, quiero agradecerte
+    por haber formado parte de este año,
+    de una manera u otra.
+    A veces no hace falta un gran acontecimiento
+    para que alguien deje una huella;
+    basta con coincidir, compartir un momento
+    o hacer más amable un día cualquiera.
+   </p>
+
+   <p>
+    Espero que el año que comienza te regale
+    tranquilidad cuando la necesites,
+    valentía para perseguir lo que sueñas
+    y muchas razones para descubrir algo bueno
+    en cada día.
+   </p>
+
+   <p>
+    Que no te falten nuevos comienzos,
+    personas sinceras ni motivos
+    para seguir avanzando.
+   </p>
+
+   <div class="signature">
+    Te deseo suerte en esta nueva odisea ✦
+   </div>
+
+  </div>
+
+  <div style="margin-top:30px">
+   <button class="btn" onclick="go('deseos')">
+    Dejar un deseo
+   </button>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- PANTALLA 4: DESEOS -->
+
+<section id="deseos">
+ <div class="wrap">
+
+  <div class="eyebrow">
+   Pide un deseo
+  </div>
+
+  <h2>
+   Que el cielo guarde<br>
+   <span class="gold">algo de tus sueños.</span>
+  </h2>
+
+  <p class="lead">
+   Escribe un deseo para este nuevo año.
+   Al añadirlo, se convertirá en una pequeña
+   estrella en este cielo.
+  </p>
+
+  <div class="wishbox">
+
+   <input
+    id="wish-input"
+    maxlength="90"
+    placeholder="Este año deseo..."
+    aria-label="Escribe tu deseo"
+   >
+
+   <button class="btn" onclick="addWish()">
+    Añadir ✦
+   </button>
+
+  </div>
+
+  <div
+   id="wish-message"
+   role="status"
+   style="min-height:25px;color:var(--gold);
+   font:.82rem system-ui,sans-serif;margin-top:12px">
+  </div>
+
+  <div id="stars-list" aria-live="polite"></div>
+
+  <p style="font-size:.78rem;margin-top:25px">
+   Tus deseos se guardan solamente en este navegador.
+  </p>
+
+  <div style="margin-top:35px">
+   <button class="btn" onclick="go('final')">
+    Es hora de celebrar
+   </button>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- PANTALLA 5: CELEBRACIÓN -->
+
+<section id="final">
+ <div class="wrap">
+
+  <div class="eyebrow">
+   Una página termina. Otra comienza.
+  </div>
+
+  <h1 class="final-title">
+   ¡Feliz<br>
+   <span class="gold">Año Nuevo!</span>
+  </h1>
+
+  <p class="lead">
+   Que el 2027 llegue con luz para tus días,
+   calma para tu corazón y aventuras
+   que algún día se conviertan en grandes recuerdos.
+  </p>
+
+  <div class="rule"></div>
+
+  <p class="gold"
+   style="font-family:Georgia,serif;font-size:1.35rem">
+   Por todo lo vivido. Por todo lo que viene.
+  </p>
+
+  <button class="btn" onclick="celebrate()">
+   ✦ ¡Celebrar! ✦
+  </button>
+
+  <button
+   class="btn ghost"
+   onclick="go('inicio')"
+   style="margin-left:8px">
+   Volver al inicio
+  </button>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ Hecho con buenos deseos · 2026 → 2027
+</footer>
+
+
+<script>
+
+/* FONDO ESTRELLADO */
+
+const canvas=document.getElementById('sky');
+const ctx=canvas.getContext('2d');
+
+let W,H,stars=[],fireworks=[];
+
+function resize(){
+
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+
+ canvas.style.width=innerWidth+'px';
+ canvas.style.height=innerHeight+'px';
+
+ stars=Array.from({
+  length:Math.min(180,Math.floor(innerWidth/7))
+ },()=>({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  r:Math.random()*1.5+.35,
+  a:Math.random()*Math.PI*2,
+  s:Math.random()*.018+.006
+ }));
+
+}
+
+function draw(){
+
+ ctx.clearRect(0,0,W,H);
+
+ for(const s of stars){
+
+  s.a+=s.s;
+
+  ctx.globalAlpha=.25+(Math.sin(s.a)+1)*.35;
+  ctx.fillStyle='#f5dfaa';
+
+  ctx.beginPath();
+  ctx.arc(
+   s.x,
+   s.y,
+   s.r*devicePixelRatio,
+   0,
+   Math.PI*2
+  );
+
+  ctx.fill();
+
+ }
+
+ ctx.globalAlpha=1;
+
+ fireworks=fireworks.filter(f=>f.life>0);
+
+ for(const f of fireworks){
+
+  f.x+=f.vx;
+  f.y+=f.vy;
+  f.vy+=.035*devicePixelRatio;
+  f.life--;
+
+  ctx.globalAlpha=Math.max(0,f.life/65);
+  ctx.fillStyle=f.color;
+
+  ctx.beginPath();
+  ctx.arc(
+   f.x,
+   f.y,
+   2*devicePixelRatio,
+   0,
+   Math.PI*2
+  );
+
+  ctx.fill();
+
+ }
+
+ ctx.globalAlpha=1;
+
+ requestAnimationFrame(draw);
+
+}
+
+addEventListener('resize',resize);
+resize();
+draw();
+
+
+/* NAVEGACIÓN ENTRE PANTALLAS */
+
+function go(id){
+
+ const current=document.querySelector(
+  'main section.active'
+ );
+
+ const next=document.getElementById(id);
+
+ if(!next||next===current)return;
+
+ if(current){
+  current.classList.remove('active');
+ }
+
+ next.classList.add('active');
+
+ window.scrollTo({
+  top:0,
+  behavior:'instant'
+ });
+
+}
+
+
+/* CUENTA REGRESIVA */
+
+const target=new Date('2027-01-01T00:00:00');
+
+function countdown(){
+
+ let diff=Math.max(0,target-Date.now());
+
+ let d=Math.floor(diff/86400000);
+ let h=Math.floor(diff/3600000)%24;
+ let m=Math.floor(diff/60000)%60;
+ let s=Math.floor(diff/1000)%60;
+
+ document.getElementById('days').textContent=
+  String(d).padStart(2,'0');
+
+ document.getElementById('hours').textContent=
+  String(h).padStart(2,'0');
+
+ document.getElementById('minutes').textContent=
+  String(m).padStart(2,'0');
+
+ document.getElementById('seconds').textContent=
+  String(s).padStart(2,'0');
+
+ if(diff===0){
+  document.querySelector('#inicio .eyebrow')
+   .textContent='¡El nuevo año ya comenzó!';
+ }
+
+}
+
+countdown();
+setInterval(countdown,1000);
+/* RELOJES REGIONALES */
+
+const regions=[
+
+ {
+  city:'México 🇲🇽',
+  zone:'America/Mexico_City',
+  place:'Ciudad de México'
+ },
+
+ {
+  city:'España 🇪🇸',
+  zone:'Europe/Madrid',
+  place:'Madrid'
+ },
+
+ {
+  city:'Argentina 🇦🇷',
+  zone:'America/Argentina/Buenos_Aires',
+  place:'Buenos Aires'
+ },
+
+ {
+  city:'Colombia 🇨🇴',
+  zone:'America/Bogota',
+  place:'Bogotá'
+ }
+
+];
+
+// Convierte la medianoche de una zona horaria a su instante UTC.
+function getZonedNewYear(timeZone) {
+    const target = {
+        year: 2027,
+        month: 1,
+        day: 1,
+        hour: 0,
+        minute: 0,
+        second: 0
+    };
+
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23'
+    });
+
+    const targetAsUTC = Date.UTC(
+        target.year,
+        target.month - 1,
+        target.day,
+        target.hour,
+        target.minute,
+        target.second
+    );
+
+    let utc = targetAsUTC;
+
+    // Ajustar la diferencia entre la hora UTC y la hora de la región.
+    for (let i = 0; i < 4; i++) {
+        const parts = formatter.formatToParts(new Date(utc));
+        const values = {};
+
+        parts.forEach(part => {
+            if (part.type !== 'literal') {
+                values[part.type] = Number(part.value);
+            }
+        });
+
+        const localAsUTC = Date.UTC(
+            values.year,
+            values.month - 1,
+            values.day,
+            values.hour,
+            values.minute,
+            values.second
+        );
+
+        utc += targetAsUTC - localAsUTC;
+    }
+
+    return utc;
+}
+
+function updateWorldClocks() {
+    const holder = document.getElementById('world-clocks');
+    if (!holder) return;
+
+    const now = Date.now();
+
+    holder.innerHTML = regions.map(region => {
+        const newYear = getZonedNewYear(region.zone);
+        let remaining = Math.max(0, newYear - now);
+
+        const days = Math.floor(remaining / 86400000);
+        remaining %= 86400000;
+
+        const hours = Math.floor(remaining / 3600000);
+        remaining %= 3600000;
+
+        const minutes = Math.floor(remaining / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        const countdownText =
+            `${days}d ${String(hours).padStart(2, '0')}h ` +
+            `${String(minutes).padStart(2, '0')}m ` +
+            `${String(seconds).padStart(2, '0')}s`;
+
+        const subtitle = newYear <= now
+            ? `${region.place} · ¡Ya es Año Nuevo!`
+            : `${region.place} · Para Año Nuevo`;
+
+        return `
+            <div class="world-city">
+                <strong>${region.city}</strong>
+                <time>${countdownText}</time>
+                <small>${subtitle}</small>
+            </div>
+        `;
+    }).join('');
+}
+
+updateWorldClocks();
+setInterval(updateWorldClocks, 1000);
+
+
+/* ANIMACIÓN DE LOS DESEOS */
+
+function animateWish(value){
+
+ const flight=document.createElement('div');
+
+ flight.className='wish-flight';
+
+ const orb=document.createElement('div');
+ orb.className='wish-orb';
+ orb.textContent='✦';
+
+ const label=document.createElement('div');
+ label.className='wish-text';
+ label.textContent=value;
+
+ flight.append(orb,label);
+
+ document.body.appendChild(flight);
+
+ setTimeout(()=>{
+  flight.remove();
+ },3000);
+
+}
+
+function addWish(){
+
+ const input=document.getElementById('wish-input');
+ const msg=document.getElementById('wish-message');
+
+ const value=input.value.trim();
+
+ if(!value){
+  msg.textContent='Primero escribe tu deseo ✦';
+  return;
+ }
+
+ let wishes=[];
+
+ try{
+  wishes=JSON.parse(
+   localStorage.getItem('newYearWishes')||'[]'
+  );
+ }catch(e){}
+
+ wishes.push(value);
+ wishes=wishes.slice(-24);
+
+ localStorage.setItem(
+  'newYearWishes',
+  JSON.stringify(wishes)
+ );
+
+ animateWish(value);
+
+ input.value='';
+
+ msg.textContent=
+  'Tu deseo ya es parte de este cielo.';
+
+ renderWishes();
+
+}
+
+function renderWishes(){
+
+ let wishes=[];
+
+ try{
+  wishes=JSON.parse(
+   localStorage.getItem('newYearWishes')||'[]'
+  );
+ }catch(e){}
+
+ document.getElementById('stars-list').innerHTML='';
+
+ wishes.forEach(w=>{
+
+  const el=document.createElement('span');
+
+  el.className='wish-star';
+  el.textContent='✦ '+w;
+
+  document.getElementById('stars-list')
+   .appendChild(el);
+
+ });
+
+}
+
+renderWishes();
+
+document.getElementById('wish-input')
+ .addEventListener('keydown',e=>{
+  if(e.key==='Enter')addWish();
+ });
+
+
+/* FUEGOS ARTIFICIALES */
+
+function celebrate(){
+
+ for(let n=0;n<7;n++){
+
+  let x=(.15+Math.random()*.7)*W;
+  let y=(.15+Math.random()*.45)*H;
+
+  let colors=[
+   '#e8c477',
+   '#fff0c5',
+   '#a9c7ef',
+   '#e6a7c8'
+  ];
+
+  for(let i=0;i<55;i++){
+
+   let a=Math.random()*Math.PI*2;
+   let v=(Math.random()*3+1)*devicePixelRatio;
+
+   fireworks.push({
+
+    x,
+    y,
+
+    vx:Math.cos(a)*v,
+    vy:Math.sin(a)*v,
+
+    life:45+Math.random()*35,
+
+    color:colors[
+     Math.floor(Math.random()*colors.length)
+    ]
+
+   });
+
+  }
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
